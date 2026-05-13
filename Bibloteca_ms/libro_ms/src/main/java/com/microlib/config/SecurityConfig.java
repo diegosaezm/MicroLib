@@ -27,7 +27,7 @@ public class SecurityConfig {
             .requestMatchers("/libros/**").permitAll()
             .requestMatchers("/api/libros/**").permitAll()
             .requestMatchers("/admin/**").hasRole("ADMIN")
-            .anyRequest().permitAll()
+            .anyRequest().authenticated()
             )
             .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 

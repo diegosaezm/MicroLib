@@ -19,5 +19,6 @@ public class Prestamo {
     private LocalDate fechaPrestamo;
 
     private String estado;
+    private LocalDate fechaDevolucionReal;
 }
 

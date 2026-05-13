@@ -64,4 +64,24 @@ public class PrestamoController {
 
         return prestamoRepository.save(prestamo);
     }
+
+
+    @PutMapping("/{id}/devolver")
+    public Prestamo devolverPrestamo(@PathVariable Long id) {
+
+        Prestamo prestamo = prestamoRepository.findById(id).orElse(null);
+
+        if (prestamo == null) {
+            return null;
+        }
+
+        prestamo.setEstado("DEVUELTO");
+        prestamo.setFechaDevolucionReal(java.time.LocalDate.now());
+
+        LibroDTO libro = libroClient.obtenerLibro(prestamo.getLibroId());
+        libro.setDisponible(true);
+        libroClient.actualizarEstado(libro.getId(), libro);
+
+        return prestamoRepository.save(prestamo);
+    }
 }

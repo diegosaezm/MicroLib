@@ -7,7 +7,6 @@ import io.jsonwebtoken.SignatureAlgorithm;
 import java.util.Date;
 @Service
 public class JwtService {
-    
    private final String SECRET = "bWljcm9saWItc3VwZXItc2VjcmV0LWtleS0yMDI2ISEh";
 
     public String generateToken(String username) {
