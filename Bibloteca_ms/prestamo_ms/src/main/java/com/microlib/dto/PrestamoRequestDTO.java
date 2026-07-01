@@ -8,4 +8,5 @@ public class PrestamoRequestDTO {
     private Long usuarioId;
     private Long libroId;
     private LocalDate fechaPrestamo;
+    private LocalDate fechaDevolucion;
 }
